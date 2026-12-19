@@ -1,0 +1,23 @@
+/*
+ * Зависимости NTM Cursed Explosions.
+ *
+ *  - compileOnly       — только для компиляции (в jar не попадает);
+ *  - runtimeOnlyNonPublishable — только в runClient/runServer, не публикуется.
+ *
+ * NTM (HBM-NTM 1.0.27, «NTM Space», форк JameH2): jar в libs/ (compileOnly).
+ * В рантайме NTM должен стоять рядом в mods/.
+ *
+ * Angelica / LWJGL3ify — опциональные зависимости сборки (GTNH nexus),
+ * они не нужны для компиляции этого мода, но перечислены для runClient
+ * в окружении, где они установлены (проверка maven-metadata: 200 OK).
+ */
+dependencies {
+    fileTree(dir: "libs", include: ["*.jar"]).each { jarFile ->
+        compileOnly(rfg.deobf(files(jarFile)))
+    }
+
+    compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.7.29-GTNH:dev")
+    compileOnly("com.github.GTNewHorizons:OpenComputers:1.13.1-GTNH:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.55")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:lwjgl3ify:3.1.1")
+}
